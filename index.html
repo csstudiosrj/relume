@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ReLume Iluminação Cênica | Grandes eventos e corporativos</title>
+<meta name="description" content="Iluminação cênica para grandes eventos e corporativos. Sediada no Rio de Janeiro, atendimento em todo o território nacional.">
+<meta property="og:title" content="ReLume Iluminação Cênica">
+<meta property="og:description" content="Luz que dá palco à sua história. Rio de Janeiro e todo o Brasil.">
+<meta name="theme-color" content="#120a1f">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="#inicio">ReLume</a>
+<nav><a href="#servicos">Serviços</a><a href="#simulador">Simulador</a><a href="#portfolio">Portfólio</a><a href="#orcamento" class="pill">Pedir orçamento</a></nav></header>
+
+<main>
+<section id="inicio" class="hero">
+  <div class="beams" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="spot" aria-hidden="true"></div>
+  <div class="hero-in">
+    <h1>Quem ilumina,<br>conta a história.</h1>
+    <p>Iluminação cênica para grandes eventos e corporativos. Do Rio de Janeiro para todo o Brasil.</p>
+    <div class="cta"><a class="btn" href="#orcamento">Pedir orçamento</a><a class="btn ghost" href="#simulador">Testar a luz no seu evento</a></div>
+  </div>
+</section>
+
+<section id="servicos" class="wrap">
+  <h2>Projeto de luz do primeiro rascunho ao último apagar de refletores</h2>
+  <div class="grid3">
+    <article><h3>Iluminação de palco</h3><p>Desenho de luz para shows, convenções e lançamentos, com operação técnica durante todo o evento.</p></article>
+    <article><h3>Ambientação e arquitetural</h3><p>Uplights, cores e texturas que transformam salões, fachadas e estandes.</p></article>
+    <article><h3>Eventos corporativos</h3><p>Congressos, premiações e convenções com luz que dirige o olhar para quem está falando.</p></article>
+    <article><h3>Efeitos e movimento</h3><p>Moving heads, lasers, strobes e sincronia com som e vídeo.</p></article>
+    <article><h3>Estrutura e montagem</h3><p>Trussing, rigging e equipe própria, com visita técnica ao local.</p></article>
+    <article><h3>Atendimento nacional</h3><p>Equipe baseada no Rio de Janeiro e logística para qualquer cidade do país.</p></article>
+  </div>
+</section>
+
+<section id="simulador" class="sim-sec">
+  <div class="wrap">
+    <h2>Veja o seu evento com a luz acesa</h2>
+    <p class="lead">Escolha o tipo de evento, a cor e o movimento. O que você montar aqui já vai pré-preenchido no orçamento.</p>
+    <div class="sim">
+      <div class="stage" id="stage" aria-label="Simulação de iluminação">
+        <div class="rig"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="floor"></div><div class="podium"></div>
+      </div>
+      <div class="ctrl">
+        <label>Tipo de evento
+          <select id="evt"><option>Show</option><option>Convenção corporativa</option><option>Casamento</option><option>Formatura</option><option>Lançamento de produto</option></select></label>
+        <fieldset><legend>Cor da cena</legend><div class="sw" id="sw"></div></fieldset>
+        <fieldset><legend>Movimento</legend>
+          <div class="seg" id="mv"><button data-m="still" aria-pressed="false">Fixo</button><button data-m="sweep" aria-pressed="true">Varredura</button><button data-m="pulse" aria-pressed="false">Pulso</button></div></fieldset>
+        <label>Intensidade <input type="range" id="int" min="20" max="100" value="75"></label>
+        <button class="btn" id="useSim">Levar esta cena ao orçamento</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="portfolio" class="wrap">
+  <h2>Eventos que passaram por aqui</h2>
+  <div class="filters" id="filters"></div>
+  <div class="gallery" id="gallery"></div>
+</section>
+
+<section id="orcamento" class="wrap quote">
+  <div>
+    <h2>Conte o que você está planejando</h2>
+    <p class="lead">Quatro perguntas rápidas. A resposta chega pelo WhatsApp.</p>
+  </div>
+  <div class="form" id="form">
+    <div class="bar"><b id="bar"></b></div>
+    <div class="step" data-s="0"><label>Que tipo de evento?<select name="tipo"><option>Show</option><option>Convenção corporativa</option><option>Casamento</option><option>Formatura</option><option>Lançamento de produto</option><option>Outro</option></select></label></div>
+    <div class="step" data-s="1"><label>Qual a cidade e o local?<input name="local" placeholder="Ex.: Rio de Janeiro, Riocentro"></label></div>
+    <div class="step" data-s="2"><label>Data prevista<input name="data" type="date"></label><label>Número de convidados<input name="pax" type="number" min="1" placeholder="Ex.: 800"></label></div>
+    <div class="step" data-s="3"><label>Seu nome<input name="nome" placeholder="Como podemos te chamar?"></label><label>Algo mais que devemos saber?<textarea name="obs" rows="3"></textarea></label><p class="note" id="simNote"></p></div>
+    <div class="nav"><button class="btn ghost" id="prev">Voltar</button><button class="btn" id="next">Continuar</button></div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap foot"><b>ReLume</b><span>Iluminação Cênica · Rio de Janeiro, RJ · Atendimento nacional</span>
+<span><a id="ig" href="#" target="_blank" rel="noopener">Instagram</a> · <a id="wa" href="#" target="_blank" rel="noopener">WhatsApp</a> · <a id="mail" href="#">E-mail</a></span></div></footer>
+<script src="script.js"></script>
+</body></html>
