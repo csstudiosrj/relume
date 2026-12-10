@@ -2,88 +2,245 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ReLume Iluminação Cênica | Grandes eventos e corporativos</title>
-<meta name="description" content="Iluminação cênica para grandes eventos e corporativos. Sediada no Rio de Janeiro, atendimento em todo o território nacional.">
-<meta property="og:title" content="ReLume Iluminação Cênica">
-<meta property="og:description" content="Luz que dá palco à sua história. Rio de Janeiro e todo o Brasil.">
-<meta name="theme-color" content="#120a1f">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relume — Iluminação Cênica</title>
+<meta name="description" content="Projeto de luz, programação e operação para shows, grandes eventos e corporativos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800&family=Fraunces:ital,opsz,wght@1,9..144,400;1,9..144,500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --black:#0d0d0f; --ink:#141416; --paper:#ece7dc; --paper2:#e2dccc;
+  --amber:#e8a33d; --grey:#8b8b90; --line:rgba(236,231,220,.16); --line-dark:rgba(20,20,22,.18);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--black);color:var(--paper);font-family:Archivo,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.mono{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.wrap{padding-left:4vw;padding-right:4vw}
+
+/* ---------- topo ---------- */
+header{position:absolute;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:baseline;padding:26px 4vw}
+.logo{font-weight:800;font-size:26px;letter-spacing:.02em;display:flex;align-items:center;gap:14px}
+.logo svg{width:104px;height:62px;flex:none}
+.logo sup{font-size:10px;font-weight:500}
+.logo small{display:block;font-family:"IBM Plex Mono",monospace;font-size:9px;letter-spacing:.34em;text-transform:uppercase;color:var(--grey);margin-top:3px}
+nav{display:flex;gap:38px}
+nav a{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#cfccc2}
+nav a:hover{color:var(--amber)}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
+.hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 38%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(13,13,15,.92) 0%,rgba(13,13,15,.25) 42%,rgba(13,13,15,.35) 100%)}
+.hero-inner{position:relative;z-index:2;padding:0 4vw 44px}
+.hero .cue{color:var(--amber);margin-bottom:20px}
+.hero .cue::before{content:"●";font-size:8px;margin-right:10px;vertical-align:2px}
+h1{font-size:clamp(52px,9.2vw,148px);line-height:.94;font-weight:800;letter-spacing:-.015em;text-transform:uppercase;max-width:11ch}
+h1 em{font-family:Fraunces,serif;font-style:italic;font-weight:500;text-transform:none;letter-spacing:0}
+.hero-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-top:38px;border-top:1px solid var(--line);padding-top:20px}
+.hero-foot p{font-size:17px;line-height:1.55;color:#d8d4c8;max-width:46ch}
+.hero-foot .mono{color:var(--grey);text-align:right;line-height:1.9;white-space:nowrap}
+
+/* ---------- manifesto ---------- */
+.manifesto{padding:110px 4vw 90px;display:grid;grid-template-columns:1fr 2.2fr;gap:6vw}
+.manifesto .mono{color:var(--grey);padding-top:14px}
+.manifesto .frase{font-size:clamp(28px,3.4vw,46px);line-height:1.28;font-weight:500;letter-spacing:-.01em}
+.manifesto .frase em{font-family:Fraunces,serif;font-style:italic;font-weight:400;color:var(--amber)}
+.manifesto .frase span{color:var(--grey)}
+
+/* ---------- projetos ---------- */
+.projetos{padding:0 4vw 110px}
+.sec-head{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);padding-top:18px;margin-bottom:8px}
+.sec-head h2{font-size:15px;font-weight:600;letter-spacing:.22em;text-transform:uppercase}
+.sec-head .mono{color:var(--grey)}
+.proj{display:grid;grid-template-columns:64px 1.6fr 1fr 1fr 40px;gap:24px;align-items:baseline;padding:30px 0;border-bottom:1px solid var(--line);transition:padding-left .25s ease}
+.proj:hover{padding-left:14px}
+.proj .n{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--amber)}
+.proj h3{font-size:clamp(24px,3vw,40px);font-weight:700;line-height:1.08;letter-spacing:-.01em}
+.proj h3 small{display:block;font-size:15px;font-weight:400;color:var(--grey);margin-top:6px;letter-spacing:0}
+.proj .meta{font-size:15px;color:#c9c5b9;line-height:1.5}
+.proj .meta span{display:block;color:var(--grey);font-size:13px}
+.proj .arrow{font-size:22px;color:var(--grey);text-align:right}
+.proj:hover .arrow{color:var(--amber)}
+.foto-larga{margin:56px 0 0}
+.foto-larga img{width:100%;height:72vh;object-fit:cover;display:block}
+figcaption{display:flex;justify-content:space-between;padding-top:12px;color:var(--grey)}
+
+/* ---------- processo ---------- */
+.processo{background:var(--paper);color:var(--ink);padding:100px 4vw 90px}
+.processo .sec-head{border-top-color:var(--line-dark)}
+.processo .sec-head .mono{color:#7a766a}
+.passos{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:30px}
+.passo{padding:34px 36px 10px 0;border-top:2px solid var(--ink)}
+.passo+.passo{border-left:1px solid var(--line-dark);padding-left:36px}
+.passo .n{font-family:"IBM Plex Mono",monospace;font-size:12px;color:#a06a1c}
+.passo h3{font-size:30px;font-weight:700;margin:16px 0 14px;letter-spacing:-.01em}
+.passo p{font-size:16px;line-height:1.65;color:#3d3d40;max-width:34ch}
+.oficios{display:flex;flex-wrap:wrap;gap:14px 44px;margin-top:74px;border-top:1px solid var(--line-dark);padding-top:26px}
+.oficios span{font-size:15px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.oficios span i{font-style:normal;color:#a06a1c;margin-right:10px}
+
+/* ---------- bastidor ---------- */
+.bastidor{display:grid;grid-template-columns:1.15fr 1fr;min-height:88vh}
+.bastidor .foto{position:relative}
+.bastidor .foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bastidor .texto{padding:100px 5vw;display:flex;flex-direction:column;justify-content:center}
+.bastidor .mono{color:var(--amber);margin-bottom:24px}
+.bastidor h2{font-size:clamp(34px,4vw,58px);line-height:1.05;font-weight:800;letter-spacing:-.015em;text-transform:uppercase}
+.bastidor h2 em{font-family:Fraunces,serif;font-style:italic;font-weight:500;text-transform:none}
+.bastidor p{margin-top:26px;font-size:17px;line-height:1.7;color:#c9c5b9;max-width:48ch}
+.creditos{margin-top:44px;border-top:1px solid var(--line)}
+.creditos div{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--line);font-size:14px}
+.creditos div span:first-child{color:var(--grey);font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding-top:2px}
+
+/* ---------- contato ---------- */
+.contato{background:var(--paper);color:var(--ink);padding:110px 4vw 40px}
+.contato .mono{color:#7a766a}
+.contato h2{font-size:clamp(44px,7.4vw,112px);line-height:.98;font-weight:800;letter-spacing:-.02em;text-transform:uppercase;margin:26px 0 50px;max-width:12ch}
+.contato h2 em{font-family:Fraunces,serif;font-style:italic;font-weight:500;text-transform:none}
+.contato-linhas{border-top:2px solid var(--ink)}
+.contato-linhas a{display:flex;justify-content:space-between;align-items:baseline;padding:24px 0;border-bottom:1px solid var(--line-dark);font-size:clamp(20px,2.6vw,34px);font-weight:600}
+.contato-linhas a span{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#7a766a;font-weight:400}
+.contato-linhas a:hover{color:#a06a1c}
+footer{display:flex;justify-content:space-between;gap:30px;margin-top:90px;padding-top:20px;border-top:1px solid var(--line-dark);color:#7a766a}
+
+@media(max-width:820px){
+  nav{display:none}
+  .hero-foot{flex-direction:column;align-items:flex-start}
+  .hero-foot .mono{text-align:left}
+  .manifesto{grid-template-columns:1fr;gap:24px;padding-top:70px}
+  .proj{grid-template-columns:44px 1fr 30px}
+  .proj .meta{display:none}
+  .passos{grid-template-columns:1fr}
+  .passo+.passo{border-left:none;padding-left:0;margin-top:36px}
+  .bastidor{grid-template-columns:1fr}
+  .bastidor .foto{min-height:52vh}
+  footer{flex-direction:column}
+}
+</style>
 </head>
 <body>
-<header class="top"><a class="brand" href="#inicio">ReLume</a>
-<nav><a href="#servicos">Serviços</a><a href="#simulador">Simulador</a><a href="#portfolio">Portfólio</a><a href="#orcamento" class="pill">Pedir orçamento</a></nav></header>
 
-<main>
-<section id="inicio" class="hero">
-  <div class="beams" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-  <div class="spot" aria-hidden="true"></div>
-  <div class="hero-in">
-    <h1>Quem ilumina,<br>conta a história.</h1>
-    <p>Iluminação cênica para grandes eventos e corporativos. Do Rio de Janeiro para todo o Brasil.</p>
-    <div class="cta"><a class="btn" href="#orcamento">Pedir orçamento</a><a class="btn ghost" href="#simulador">Testar a luz no seu evento</a></div>
-  </div>
-</section>
+<header>
+  <a class="logo" href="#" aria-label="Relume Iluminação Cênica">
+    <svg viewBox="0 0 120 72" aria-hidden="true"><polygon points="12,36 96,2 96,24" fill="#e8a33d"/><polygon points="12,36 106,26 106,46" fill="#ece7dc"/><polygon points="12,36 96,48 96,70" fill="#7c5cd6"/><circle cx="12" cy="36" r="7" fill="#fff"/></svg>
+    <span>RELUME<small>Iluminação Cênica</small></span>
+  </a>
+  <nav>
+    <a href="#projetos">Projetos</a>
+    <a href="#processo">Processo</a>
+    <a href="#contato">Contato</a>
+  </nav>
+</header>
 
-<section id="servicos" class="wrap">
-  <h2>Projeto de luz do primeiro rascunho ao último apagar de refletores</h2>
-  <div class="grid3">
-    <article><h3>Iluminação de palco</h3><p>Desenho de luz para shows, convenções e lançamentos, com operação técnica durante todo o evento.</p></article>
-    <article><h3>Ambientação e arquitetural</h3><p>Uplights, cores e texturas que transformam salões, fachadas e estandes.</p></article>
-    <article><h3>Eventos corporativos</h3><p>Congressos, premiações e convenções com luz que dirige o olhar para quem está falando.</p></article>
-    <article><h3>Efeitos e movimento</h3><p>Moving heads, lasers, strobes e sincronia com som e vídeo.</p></article>
-    <article><h3>Estrutura e montagem</h3><p>Trussing, rigging e equipe própria, com visita técnica ao local.</p></article>
-    <article><h3>Atendimento nacional</h3><p>Equipe baseada no Rio de Janeiro e logística para qualquer cidade do país.</p></article>
-  </div>
-</section>
-
-<section id="simulador" class="sim-sec">
-  <div class="wrap">
-    <h2>Veja o seu evento com a luz acesa</h2>
-    <p class="lead">Escolha o tipo de evento, a cor e o movimento. O que você montar aqui já vai pré-preenchido no orçamento.</p>
-    <div class="sim">
-      <div class="stage" id="stage" aria-label="Simulação de iluminação">
-        <div class="rig"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-        <div class="floor"></div><div class="podium"></div>
-      </div>
-      <div class="ctrl">
-        <label>Tipo de evento
-          <select id="evt"><option>Show</option><option>Convenção corporativa</option><option>Casamento</option><option>Formatura</option><option>Lançamento de produto</option></select></label>
-        <fieldset><legend>Cor da cena</legend><div class="sw" id="sw"></div></fieldset>
-        <fieldset><legend>Movimento</legend>
-          <div class="seg" id="mv"><button data-m="still" aria-pressed="false">Fixo</button><button data-m="sweep" aria-pressed="true">Varredura</button><button data-m="pulse" aria-pressed="false">Pulso</button></div></fieldset>
-        <label>Intensidade <input type="range" id="int" min="20" max="100" value="75"></label>
-        <button class="btn" id="useSim">Levar esta cena ao orçamento</button>
-      </div>
+<section class="hero">
+  <img class="bg" src="https://static3.tildacdn.com/tild3938-6666-4561-b632-613166353431/IMG_3800.jpg" alt="Palco visto da plateia, com feixes de luz branca cruzando a fumaça sobre os músicos">
+  <div class="hero-inner">
+    <p class="mono cue">Cue 01 — blackout, depois luz</p>
+    <h1>A luz entra <em>antes</em> da música.</h1>
+    <div class="hero-foot">
+      <p>Projeto de luz, programação e operação para shows, grandes eventos e corporativos. Do desenho no papel à última cue da noite.</p>
+      <p class="mono">Shows · Grandes eventos<br>Corporativos</p>
     </div>
   </div>
 </section>
 
-<section id="portfolio" class="wrap">
-  <h2>Eventos que passaram por aqui</h2>
-  <div class="filters" id="filters"></div>
-  <div class="gallery" id="gallery"></div>
+<section class="manifesto">
+  <p class="mono">O que fazemos</p>
+  <p class="frase">Ninguém sai de um show falando do refletor. Sai falando do arrepio. <em>É esse arrepio que a gente desenha</em> <span>— com planta, timecode, ensaio e uma mesa operada por quem projetou.</span></p>
 </section>
 
-<section id="orcamento" class="wrap quote">
-  <div>
-    <h2>Conte o que você está planejando</h2>
-    <p class="lead">Quatro perguntas rápidas. A resposta chega pelo WhatsApp.</p>
+<section class="projetos" id="projetos">
+  <div class="sec-head"><h2>Projetos recentes</h2><p class="mono">Índice</p></div>
+
+  <a class="proj" href="https://www.instagram.com/relumeiluminacaocenica/" target="_blank" rel="noopener">
+    <span class="n">01</span>
+    <h3>Legado<small>Ferrugem canta Alcione</small></h3>
+    <p class="meta">Cidade das Artes<span>Rio de Janeiro</span></p>
+    <p class="meta">Projeto de luz<span>Light design</span></p>
+    <span class="arrow">↗</span>
+  </a>
+
+  <a class="proj" href="https://www.instagram.com/relumeiluminacaocenica/" target="_blank" rel="noopener">
+    <span class="n">02</span>
+    <h3>Jetour Global Fan Festival<small>Evento de marca, grande porte</small></h3>
+    <p class="meta">Corporativo<span>2026</span></p>
+    <p class="meta">Light design<span>Operação</span></p>
+    <span class="arrow">↗</span>
+  </a>
+
+  <a class="proj" href="https://www.instagram.com/relumeiluminacaocenica/" target="_blank" rel="noopener">
+    <span class="n">03</span>
+    <h3>Projeto Sentimento<small>Ferrugem</small></h3>
+    <p class="meta">Teatro Municipal de Niterói<span>Niterói</span></p>
+    <p class="meta">Iluminação cênica<span>Gravação audiovisual</span></p>
+    <span class="arrow">↗</span>
+  </a>
+
+  <figure class="foto-larga">
+    <img src="https://global-uploads.webflow.com/642427f5adb4bc4a0e78f75d/6479bd5f587bc99e832d78b8_6.Lighting-min-p-2000.jpg" alt="Treliças de iluminação sobre o palco, com feixes brancos cruzando o escuro">
+    <figcaption class="mono"><span>Grade de luz — montagem</span><span>Foto de referência</span></figcaption>
+  </figure>
+</section>
+
+<section class="processo" id="processo">
+  <div class="sec-head"><h2>Como trabalhamos</h2><p class="mono">Processo</p></div>
+  <div class="passos">
+    <div class="passo">
+      <p class="n">01</p>
+      <h3>Desenho</h3>
+      <p>Leitura do roteiro, da cenografia e do repertório. A luz nasce junto com o espetáculo, não entra depois para enfeitar.</p>
+    </div>
+    <div class="passo">
+      <p class="n">02</p>
+      <h3>Programação</h3>
+      <p>Cues montadas música a música, ensaio com a banda e ajuste fino de cor, intensidade e tempo. Nada fica para a hora do show.</p>
+    </div>
+    <div class="passo">
+      <p class="n">03</p>
+      <h3>Operação</h3>
+      <p>Quem desenhou, opera. Na noite, a mesa responde ao que acontece no palco — não a um arquivo apertado no play.</p>
+    </div>
   </div>
-  <div class="form" id="form">
-    <div class="bar"><b id="bar"></b></div>
-    <div class="step" data-s="0"><label>Que tipo de evento?<select name="tipo"><option>Show</option><option>Convenção corporativa</option><option>Casamento</option><option>Formatura</option><option>Lançamento de produto</option><option>Outro</option></select></label></div>
-    <div class="step" data-s="1"><label>Qual a cidade e o local?<input name="local" placeholder="Ex.: Rio de Janeiro, Riocentro"></label></div>
-    <div class="step" data-s="2"><label>Data prevista<input name="data" type="date"></label><label>Número de convidados<input name="pax" type="number" min="1" placeholder="Ex.: 800"></label></div>
-    <div class="step" data-s="3"><label>Seu nome<input name="nome" placeholder="Como podemos te chamar?"></label><label>Algo mais que devemos saber?<textarea name="obs" rows="3"></textarea></label><p class="note" id="simNote"></p></div>
-    <div class="nav"><button class="btn ghost" id="prev">Voltar</button><button class="btn" id="next">Continuar</button></div>
+  <div class="oficios">
+    <span><i>—</i>Projeto de luz</span>
+    <span><i>—</i>Light design</span>
+    <span><i>—</i>Programação</span>
+    <span><i>—</i>Operação</span>
+    <span><i>—</i>Grandes eventos</span>
+    <span><i>—</i>Corporativos</span>
   </div>
 </section>
-</main>
 
-<footer><div class="wrap foot"><b>ReLume</b><span>Iluminação Cênica · Rio de Janeiro, RJ · Atendimento nacional</span>
-<span><a id="ig" href="#" target="_blank" rel="noopener">Instagram</a> · <a id="wa" href="#" target="_blank" rel="noopener">WhatsApp</a> · <a id="mail" href="#">E-mail</a></span></div></footer>
-<script src="script.js"></script>
-</body></html>
+<section class="bastidor">
+  <div class="foto"><img src="https://tradeformacion.es/wp-content/uploads/DSC01192-scaled-e1752684361312.jpg" alt="Operador de luz de costas, diante da mesa de comando, olhando o palco aceso ao fundo"></div>
+  <div class="texto">
+    <p class="mono">Da mesa, não da plateia</p>
+    <h2>O show que o público vê é o <em>segundo</em> show.</h2>
+    <p>O primeiro acontece horas antes: passagem de som, foco, cor, ensaio de cue. É esse trabalho invisível que faz a noite parecer fácil.</p>
+    <div class="creditos">
+      <div><span>Frente</span><span>Shows e grandes eventos</span></div>
+      <div><span>Frente</span><span>Eventos corporativos</span></div>
+      <div><span>Entrega</span><span>Desenho, programação e operação</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="contato" id="contato">
+  <p class="mono">Contato</p>
+  <h2>Vamos desenhar a luz do <em>próximo palco?</em></h2>
+  <div class="contato-linhas">
+    <a href="https://www.instagram.com/relumeiluminacaocenica/" target="_blank" rel="noopener">@relumeiluminacaocenica <span>Instagram ↗</span></a>
+    <a href="#contato">WhatsApp <span>a confirmar</span></a>
+    <a href="#contato">E-mail <span>a confirmar</span></a>
+  </div>
+  <footer class="mono">
+    <span>Relume — Iluminação Cênica</span>
+    <span>Proposta de site · fotos de referência, a substituir pelo acervo da empresa</span>
+  </footer>
+</section>
+
+</body>
+</html>

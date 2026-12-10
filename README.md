@@ -1,11 +1,11 @@
-# ReLume Iluminação Cênica — site one-page
-Site estático (HTML/CSS/JS), sem build. 
+# Relume Iluminação Cênica — proposta de rebrand + site
+
+Proposta premium one-page (HTML estático, sem build), com a logo A · Feixe aplicada no topo.
 
 ## Publicar
-1. `git init && git add . && git commit -m "site relume"` e suba no GitHub.
-2. Na Vercel: **Add New → Project → importar o repositório** (Framework: *Other*, sem build command).
+Na Vercel: importar o repositório, Framework *Other*, sem build command.
 
-## Personalizar
-- `script.js` → `CONFIG` (WhatsApp com DDI, e-mail, Instagram) e `WORKS` (portfólio; coloque as imagens em `assets/` e preencha `src`).
-- `styles.css` → cores nas variáveis `:root`.
-- `index.html` → textos, depoimentos e meta tags (adicionar og:image em assets/).
+## Pendências antes de apresentar como final
+- Trocar as fotos de referência (URLs externas temporárias no `index.html`) pelo acervo real da Relume.
+- Confirmar WhatsApp e e-mail de contato (hoje marcados como "a confirmar").
+- `styles.css` e `script.js` são da versão anterior e não são mais usados por esta proposta.
